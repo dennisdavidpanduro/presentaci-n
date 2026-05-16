@@ -12,14 +12,14 @@ body {
     overflow: hidden;
 }
 
-/* Pantalla completa con imagen - SIN RECORTES, SIN BORDES NEGROS */
+/* Pantalla completa con imagen - SIN RECORTES */
 .screen {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-size: contain;      /* ← Imagen COMPLETA sin recortes */
+    background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
     animation: slowZoom 0.6s ease-out;
@@ -44,7 +44,6 @@ body {
     opacity: 0.9;
 }
 
-/* Efecto de zoom sutil al entrar */
 @keyframes slowZoom {
     from {
         transform: scale(1.02);
@@ -56,7 +55,11 @@ body {
     }
 }
 
-/* Contenedor de botones - abajo del todo, ocupa todo el ancho */
+/* ============================================ */
+/* ESTILOS EXCLUSIVOS PARA PANTALLAS CON ALTERNATIVAS */
+/* ============================================ */
+
+/* Contenedor de botones - más grande y con mejor espacio */
 .options {
     position: fixed;
     bottom: 0;
@@ -80,17 +83,17 @@ body {
     }
 }
 
-/* Estilo base de botones */
+/* Botones MÁS GRANDES - solo para pantallas con alternativas */
 .btn {
     flex: 1;
     width: 50%;
-    padding: 20px 0;
-    font-size: 1.15rem;
-    font-weight: 500;
+    padding: 28px 0;           /* ← más alto (antes 20px) */
+    font-size: 1.5rem;         /* ← letra más grande (antes 1.15rem) */
+    font-weight: 700;          /* ← más negrita */
     font-family: inherit;
     border: none;
     cursor: pointer;
-    letter-spacing: 0.5px;
+    letter-spacing: 1.5px;     /* ← más separación */
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -100,33 +103,38 @@ body {
 
 /* Botón A - mitad izquierda (azul moderno) */
 .btn-a {
-    background: linear-gradient(135deg, rgba(0, 110, 200, 0.9), rgba(0, 70, 160, 0.95));
+    background: linear-gradient(135deg, rgba(0, 110, 200, 0.95), rgba(0, 70, 160, 0.98));
     color: white;
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 /* Botón B - mitad derecha (rojo moderno) */
 .btn-b {
-    background: linear-gradient(135deg, rgba(200, 55, 55, 0.9), rgba(160, 35, 35, 0.95));
+    background: linear-gradient(135deg, rgba(200, 55, 55, 0.95), rgba(160, 35, 35, 0.98));
     color: white;
-    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* HOVER INDIVIDUAL */
+/* Hover/active para botones más grandes */
 .btn-a:hover {
     background: linear-gradient(135deg, rgba(0, 140, 240, 1), rgba(0, 100, 200, 1));
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
     backdrop-filter: blur(16px);
     transform: scale(1.02);
-    box-shadow: 0 -5px 20px rgba(0, 120, 220, 0.4);
+    box-shadow: 0 -5px 25px rgba(0, 120, 220, 0.5);
 }
 
 .btn-b:hover {
     background: linear-gradient(135deg, rgba(240, 70, 70, 1), rgba(200, 50, 50, 1));
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
     backdrop-filter: blur(16px);
     transform: scale(1.02);
-    box-shadow: 0 -5px 20px rgba(220, 60, 60, 0.4);
+    box-shadow: 0 -5px 25px rgba(220, 60, 60, 0.5);
+}
+
+.btn:active {
+    transform: scale(0.97);
+    transition: transform 0.08s ease;
 }
 
 /* Efecto de brillo al hover */
@@ -137,7 +145,7 @@ body {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
     animation: shine 0.6s ease forwards;
 }
 
@@ -148,7 +156,7 @@ body {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
     animation: shine 0.6s ease forwards;
 }
 
@@ -157,15 +165,21 @@ body {
     100% { left: 200%; }
 }
 
-.btn:active {
-    transform: scale(0.97);
-    transition: transform 0.08s ease;
-}
+/* ============================================ */
+/* RESPONSIVE - botones aún más grandes en móvil */
+/* ============================================ */
 
-/* Responsive para móviles */
 @media (max-width: 600px) {
     .btn {
-        padding: 16px 0;
-        font-size: 0.95rem;
+        padding: 32px 0;           /* más alto en móvil */
+        font-size: 1.6rem;         /* letra aún más grande */
+        font-weight: 800;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+    .btn {
+        padding: 30px 0;
+        font-size: 1.7rem;
     }
 }
