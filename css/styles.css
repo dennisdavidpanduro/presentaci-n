@@ -1,0 +1,171 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #050505;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* Pantalla completa con imagen - SIN RECORTES, SIN BORDES NEGROS */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: contain;      /* ← Imagen COMPLETA sin recortes */
+    background-position: center;
+    background-repeat: no-repeat;
+    animation: slowZoom 0.6s ease-out;
+    position: relative;
+}
+
+/* Capa de fondo borrosa para eliminar bordes negros */
+.screen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(25px);
+    transform: scale(1.1);
+    z-index: -1;
+    opacity: 0.9;
+}
+
+/* Efecto de zoom sutil al entrar */
+@keyframes slowZoom {
+    from {
+        transform: scale(1.02);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Contenedor de botones - abajo del todo, ocupa todo el ancho */
+.options {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    display: flex;
+    gap: 0;
+    z-index: 100;
+    animation: slideUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Estilo base de botones */
+.btn {
+    flex: 1;
+    width: 50%;
+    padding: 20px 0;
+    font-size: 1.15rem;
+    font-weight: 500;
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    backdrop-filter: blur(12px);
+}
+
+/* Botón A - mitad izquierda (azul moderno) */
+.btn-a {
+    background: linear-gradient(135deg, rgba(0, 110, 200, 0.9), rgba(0, 70, 160, 0.95));
+    color: white;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Botón B - mitad derecha (rojo moderno) */
+.btn-b {
+    background: linear-gradient(135deg, rgba(200, 55, 55, 0.9), rgba(160, 35, 35, 0.95));
+    color: white;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* HOVER INDIVIDUAL */
+.btn-a:hover {
+    background: linear-gradient(135deg, rgba(0, 140, 240, 1), rgba(0, 100, 200, 1));
+    letter-spacing: 2px;
+    backdrop-filter: blur(16px);
+    transform: scale(1.02);
+    box-shadow: 0 -5px 20px rgba(0, 120, 220, 0.4);
+}
+
+.btn-b:hover {
+    background: linear-gradient(135deg, rgba(240, 70, 70, 1), rgba(200, 50, 50, 1));
+    letter-spacing: 2px;
+    backdrop-filter: blur(16px);
+    transform: scale(1.02);
+    box-shadow: 0 -5px 20px rgba(220, 60, 60, 0.4);
+}
+
+/* Efecto de brillo al hover */
+.btn-a:hover::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    animation: shine 0.6s ease forwards;
+}
+
+.btn-b:hover::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    animation: shine 0.6s ease forwards;
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    100% { left: 200%; }
+}
+
+.btn:active {
+    transform: scale(0.97);
+    transition: transform 0.08s ease;
+}
+
+/* Responsive para móviles */
+@media (max-width: 600px) {
+    .btn {
+        padding: 16px 0;
+        font-size: 0.95rem;
+    }
+}

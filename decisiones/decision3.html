@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decisión 1</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .screen { background-image: url('../assets/Escena6.jpeg'); }
+    </style>
+</head>
+<body>
+    <div class="screen"></div>
+    <div class="options">
+        <button class="btn btn-a" onclick="location.href='../principal/imagen7.html'">A. Subir la foto del 18 y alimentar la mentira. </button>
+        <button class="btn btn-b" onclick="location.href='../principal/imagen7.html'">B. No presumir algo que no fue limpio.</button>
+    </div>
+    <script>
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'a' || e.key === 'A') location.href = '../principal/imagen7.html';
+            if (e.key === 'b' || e.key === 'B') location.href = '../principal/imagen7.html';
+        });
+    </script>
+</body>
+</html>

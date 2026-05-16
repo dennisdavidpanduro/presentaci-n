@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decisión 1</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .screen { background-image: url('../assets/Escena1.jpeg'); }
+    </style>
+</head>
+<body>
+    <div class="screen"></div>
+    <div class="options">
+        <button class="btn btn-a" onclick="location.href='../principal/imagen3.html'">A. Copiar y que nadie se entere. </button>
+        <button class="btn btn-b" onclick="location.href='../principal/imagen3.html'">B. No copiar y asumir la nota. </button>
+    </div>
+    <script>
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'a' || e.key === 'A') location.href = '../principal/imagen3.html';
+            if (e.key === 'b' || e.key === 'B') location.href = '../principal/imagen3.html';
+        });
+    </script>
+</body>
+</html>
